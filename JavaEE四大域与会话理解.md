@@ -1,10 +1,13 @@
 # JavaEE四大域
+
     ## 按域的作用大小排：ServletContext 、HttpSession、HttpServletRequest、PageContext
 
                     ServletContext     范围为整个项目，这个域只有一个，同一个项目中的所用组件都可以访问；    
                     HttpSession        范围在项目和单个Servlet之间
                     HttpServletRequest 范围在当前Servlet之内，只能在当前Servlet中去进行访问
                     PageContext
+
+
 
    **特点:**        ServletContext     能够进行数据的共享，但是不能区分不同的用户
                     HttpSession        能够进行数据共享，也能区分用户，也不用通过转发和重定向去从别处拿资源
@@ -15,8 +18,13 @@
                     getAttribute(String key)                     获取
                     removeAttribute(String key)                  删除（在java中对于集合的删除都是使用的remove）
       
-   ##着重讲一讲会话： 
+
+
+   ## 着重讲一讲会话： 
                   **会话，是属于HttpSession中的特有属性，它的强大之处，就是基于这两个属性来进行实现的，那么这两个属性是什么呢?**
+
+
+
 
      ### Cookie：
 
