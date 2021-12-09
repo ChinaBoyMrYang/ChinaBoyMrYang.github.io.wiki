@@ -8,12 +8,12 @@
                     PageContext
 
 
-   **特点:**        ServletContext     能够进行数据的共享，但是不能区分不同的用户
+      特点:         ServletContext     能够进行数据的共享，但是不能区分不同的用户
                     HttpSession        能够进行数据共享，也能区分用户，也不用通过转发和重定向去从别处拿资源
                     HttpServletRequest 能够进行数据共享，也能区分用户，但是需要通过转发来获取用户信息
                     PageContext
 
-  **域相关API:**    setAttribute(String  key , Object value)     添加/设置域值（域中的值通常都是以Map集合的类型存在的-键值对）
+      域相关API:    setAttribute(String  key , Object value)     添加/设置域值（域中的值通常都是以Map集合的类型存在的-键值对）
                     getAttribute(String key)                     获取
                     removeAttribute(String key)                  删除（在java中对于集合的删除都是使用的remove）
       
