@@ -1,12 +1,11 @@
 # JavaEE四大域
 
-    ## 按域的作用大小排：ServletContext 、HttpSession、HttpServletRequest、PageContext
+    按域的作用大小排：ServletContext 、HttpSession、HttpServletRequest、PageContext
 
                     ServletContext     范围为整个项目，这个域只有一个，同一个项目中的所用组件都可以访问；    
                     HttpSession        范围在项目和单个Servlet之间
                     HttpServletRequest 范围在当前Servlet之内，只能在当前Servlet中去进行访问
                     PageContext
-
 
 
    **特点:**        ServletContext     能够进行数据的共享，但是不能区分不同的用户
