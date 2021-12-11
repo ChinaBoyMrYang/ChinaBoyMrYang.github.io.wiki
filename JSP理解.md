@@ -91,4 +91,13 @@
                                         什么是内置对象？
                                              内置对象就是jsp已经将经常需要的对象在内部已经创建，我们直接使用即可，这就是内置对象，不用我们手动进行创建
                                                        对象名                      数据类型
-
+                                                     HttpServletRequest            request
+                                                    HttpServletResponse            response
+                                                     PageContext                 pageContext
+                                                       HttpSession                 session
+                                                     ServletContext              application
+                                                       ServletConfig               config
+                                                         JspWriter                   out
+                                                          Object                     page
+                                                         Exception                  exception
+                                       
