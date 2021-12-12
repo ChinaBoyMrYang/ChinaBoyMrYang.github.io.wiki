@@ -96,8 +96,81 @@
                                                      PageContext                 pageContext
                                                        HttpSession                 session
                                                      ServletContext              application
-                                                       ServletConfig               config
+                                                     ServletConfig               config
                                                          JspWriter                   out
                                                           Object                     page
                                                          Exception                  exception
-                                       
+                                        这里关于域的对象我们现在还剩下一个域没有讲，那就是PageContext
+                                        这个域的往域中放入方法和取出方法的方式都和其他域是一样的，只不过可以讲数据放入指定的域对象中，
+                                        当然，放入哪个域就要用哪个域去取出。
+                                        具体API：
+                                                1) 向pageContext域对象中操作数据
+                                                        pageContext.setAttribute("pass","456")
+                                                2）向指定的域对象中操作数据
+                                                        pageContext.setAttribute("pass","456",PageContext.SESSION_SCOPE);
+                                                        public static final int PAGE_SCOPE = 1;
+                                                        public static final int REQUEST_SCOPE = 2;
+                                                        public static final int SESSION_SCOPE = 3;
+                                                        public static final int APPLICATION_SCOPE = 4;
+                                                3) 便捷的从指定域对象中获取数据
+                                                       pageContext.findAttribute("pass")
+                                                       该方法没有指定从哪个域对象中获取数据，其原理就是挨个按照从小到大的顺序从4个域对象中查找
+                                                       找到第一个后停止查找。
+
+                                        这里还有一个对象是没有学习过的，那就是JspWrite，这个对象和字符打印流的作用是一样的，他们俩唯一的区别就是一个输出一次就向 
+                                                      浏览器打印一次，一个是等缓冲区满了之后再向外输出。
+                                           printWrite：打印一次，输出一次；
+                                           JspWrite：等数据在缓冲区中满了之后才进行输出；
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+   ## jsp标签                                       
+                                        jsp标签（动态标签）
+                                                 1.内置标签：
+                                                      顾名思义，这个标签是早就写好的，我们直接用就可以了。
+                                                     语法： <jsp:标签名> 
+                                                      <jsp:include 属性>:
+                                                           此标签的作用是讲另一个页面的内容合并到当前页面中，但是它是动态获取的，与<%@ inculed%>是不同的，
+                                                           <jsp:include page="">它的执行过程是，先翻译再合并，再运行，而<%@ inculed%>是先合并再编译，且是不可 
+                                                           以动态获取数据的  
+                                                      <jsp: param name="" value="">
+                                                            此标签的作用就是配合 <jsp:include page="">拿到参数资源，其单独是不能够进行使用的，必须配合转发或者
+                                                            <jsp:include page="">才行
+                                                      <jsp:forward page="">
+                                                            此标签的作用就是从当前页面跳转到指定页面，同时还可以传递数据。
+                                                 2.自定义标签：
+                                                        自定义标签很少用，这里就不做解释了
+                                                 3:jstl标准标签库：
+                                                          stl标签-JSTL (全名：java  standard  tag  libarary   -  java标准标签库  )
+                                                          a：核心标签库-c标签：提供了常见流程控制语句，循环语句等等
+                                                          b：格式化标签库-fmt标签：提供了将时间格式化为指定格式的字符串，提供了将数字转换为指定格式的字符串
+                                                          c：数据库标签库-sql标签：提供了访问数据库的功能
+                                                          d：xml标签库-x标签：提供了操作xml格式数据的功能
+                                                   这里主要解释核心标签库：
+                                                         使用标准标签库的步骤：
+                                                                 1.通过<%@ taglib prefix="" uri="" %>在页面引入标签库，跟我们导包是一样的。
+                                                                 2.就是对标签的使用，这里就开始对标签进行介绍
+                                                                1.<c:set 属性>标签
+                                                                         作用：给域中的对象赋值；
+                                                                       属性：
+                                                                        可以直接修改域对象中的数据的属性
+                                                                                 <c:set target="${stu}" property="name" value="嘿嘿"></c:set>
+                                                                        可以直接向指定域对象中添加一对属性
+                                                                                  <c:set var="pass" scope="request" value="456"></c:set>
+                                                                 2.<c:out 属性>标签
+                                                                          作用：向浏览器输出数据
+                                                                            <c:out value="${pass}"></c:out>
+                                                                 3.<c:if  属性>标签
+                                                                         作用：类似于java中的if语句，对值进行判断的
+                                                                          <c:if test="${stu.gender == '1'}">男</c:if>
+                                                                 4.<c:choose 属性> 标签：
+                                                                        作用：类似于java中的switch语句
+                                                                       <c:choose>
+                                                                             <c:when test=""></c:when>
+                                                                             <c:otherwise></c:otherwise>
+                                                                       </c:choose>
+                                                                 5.<c:forEach 属性>
+                                                                         作用：实现循环遍历，类似java中的for循环语句
+                                                                 6.<c:forTokens 属性>
+                                                                         作用：就是增强for循环语句，对原始数据进行分割转换为数组再进行迭代
+                                                                              <c:forTokens items="" delims="">
+                       
+                                                                      
